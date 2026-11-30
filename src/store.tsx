@@ -7,7 +7,6 @@ import { PACKS, STARTER_PACK_ID } from './data/packs';
 const KEY = 'snapcards.v1';
 
 export const DEFAULT_SETTINGS: Settings = {
-  mode: 'catch-correct',
   showPinyin: true,
   roundLength: 60,
   speed: 'normal',
@@ -43,10 +42,12 @@ function load(): Persisted {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const p = JSON.parse(raw) as Partial<Persisted>;
+      // Drop the old "mode" field (removed game mode) from earlier saves.
+      const { mode: _oldMode, ...savedSettings } = (p.settings ?? {}) as Partial<Settings> & { mode?: unknown };
       return {
         words: Array.isArray(p.words) ? p.words : [],
-        settings: { ...DEFAULT_SETTINGS, ...p.settings },
-        sessions: Array.isArray(p.sessions) ? p.sessions : [],
+        settings: { ...DEFAULT_SETTINGS, ...savedSettings },
+        sessions: Array.isArray(p.sessions) ? p.sessions.map(({ mode: _m, ...s }: Session & { mode?: unknown }) => s) : [],
       };
     }
   } catch {

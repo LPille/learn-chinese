@@ -1,11 +1,6 @@
 # Snap Cards · 词卡
 
-A vocabulary game for learning **Chinese → English**. Cards pop up on the board, each showing a Chinese word with an English translation that is either right or wrong. You judge them before the timer runs out:
-
-| Mode | Click… | Let fade… |
-|---|---|---|
-| **Catch the correct** | cards with the right translation | cards with a wrong translation |
-| **Catch the wrong** | cards with a wrong translation | cards with the right translation |
+A vocabulary game for learning **Chinese → English**. Cards pop up on the board, each showing a Chinese word with an English translation that is either right or wrong. Click the cards with the right translation before the timer runs out, and let the wrong ones fade away.
 
 The app keeps track of how fast and how reliably you know each word. Slow or often-missed words come back more often; words you know fast are shown less.
 

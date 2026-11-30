@@ -83,8 +83,6 @@ export function GamePage() {
   const wordById = useMemo(() => new Map(words.map((w) => [w.id, w])), [words]);
   const rerender = () => setFrame((f) => f + 1);
 
-  const isTarget = (c: CardInst) => (roundSettingsRef.current.mode === 'catch-correct' ? c.isCorrect : !c.isCorrect);
-
   const resolve = useCallback(
     (card: CardInst, outcome: Outcome, now: number) => {
       const L = liveRef.current;
@@ -163,7 +161,6 @@ export function GamePage() {
       id: uid(),
       endedAt: now,
       durationMs: now - L.startedAt,
-      mode: roundSettingsRef.current.mode,
       cards: L.judged,
       correct: L.correct,
       mistakes: L.mistakes,
@@ -192,7 +189,7 @@ export function GamePage() {
   const pick = (key: string) => {
     const card = cardsRef.current.find((c) => c.key === key && !c.outcome);
     if (!card) return;
-    resolve(card, isTarget(card) ? 'hit' : 'mistake', Date.now());
+    resolve(card, card.isCorrect ? 'hit' : 'mistake', Date.now());
     rerender();
   };
 
@@ -202,7 +199,7 @@ export function GamePage() {
     const id = window.setInterval(() => {
       const now = Date.now();
       for (const c of cardsRef.current) {
-        if (!c.outcome && now >= c.spawnAt + c.life) resolve(c, isTarget(c) ? 'missed' : 'ignored', now);
+        if (!c.outcome && now >= c.spawnAt + c.life) resolve(c, c.isCorrect ? 'missed' : 'ignored', now);
       }
       cardsRef.current = cardsRef.current.filter((c) => !c.outcome || now < (c.resolvedAt ?? 0) + LINGER[c.outcome]);
       if (now >= nextSpawnRef.current) spawn(now);
@@ -255,7 +252,6 @@ export function GamePage() {
           lives: L.lives,
           cards: L.judged,
         };
-  const catchCorrect = roundSettingsRef.current.mode === 'catch-correct';
   const timePct = L.endsAt != null ? Math.max(0, (L.endsAt - now) / (L.endsAt - L.startedAt)) : null;
 
   return (
@@ -266,9 +262,7 @@ export function GamePage() {
         {status === 'playing' && (
           <>
             <div className="round-bar">
-              <span className={`mode-pill ${catchCorrect ? 'good' : 'bad'}`}>
-                {catchCorrect ? 'Click the CORRECT pairs' : 'Click the WRONG pairs'}
-              </span>
+              <span className="rule-pill">Click the CORRECT pairs</span>
               <AnimatePresence mode="popLayout">
                 {L.combo >= 3 && (
                   <motion.span

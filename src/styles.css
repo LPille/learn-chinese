@@ -317,37 +317,15 @@ select:focus {
 .lesson h2 .hand {
   font-size: 1.5rem;
 }
-.rules {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 18px 0 24px;
-}
-.rule-card {
+.how-to {
+  margin: 14px 0 24px;
+  padding: 12px 16px;
   border: 1.5px dashed var(--line);
   border-radius: var(--radius);
-  padding: 14px 16px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  transition: border-color 0.15s, background 0.15s, transform 0.15s;
-}
-.rule-card:hover {
-  transform: translateY(-2px);
-}
-.rule-card strong {
-  font-family: var(--f-head);
-  font-size: 1.1rem;
-}
-.rule-card span {
   color: var(--ink-soft);
-  font-size: 0.92rem;
 }
-.rule-card.on {
-  border: 1.5px solid var(--ink);
-  background: #fffbe6;
-  box-shadow: 3px 3px 0 var(--ink);
+.how-to strong {
+  color: var(--ink);
 }
 .options {
   display: grid;
@@ -379,19 +357,14 @@ select:focus {
   margin-bottom: 10px;
   min-height: 40px;
 }
-.mode-pill {
+.rule-pill {
   font-weight: 700;
   font-size: 0.9rem;
   letter-spacing: 0.04em;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1.5px solid currentColor;
-}
-.mode-pill.good {
   color: var(--green);
-}
-.mode-pill.bad {
-  color: var(--red);
 }
 .combo {
   font-family: var(--f-hand);
@@ -1090,7 +1063,6 @@ table.words {
   .hanzi {
     font-size: 2.1rem;
   }
-  .rules,
   .word-form {
     grid-template-columns: 1fr;
   }

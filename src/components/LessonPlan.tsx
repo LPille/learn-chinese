@@ -29,25 +29,17 @@ function Segmented<T extends string | number>({
 
 export function LessonPlan({ poolSize, onStart }: Props) {
   const { settings, setSettings, allTags } = useStore();
-  const catchCorrect = settings.mode === 'catch-correct';
   const ready = poolSize >= 4;
 
   return (
     <div className="sheet lesson">
       <h2>
-        Today’s lesson <span className="hand">— pick your rules</span>
+        Today’s lesson <span className="hand">— set up your round</span>
       </h2>
 
-      <div className="rules">
-        <div className={`rule-card ${catchCorrect ? 'on' : ''}`} onClick={() => setSettings({ mode: 'catch-correct' })}>
-          <strong>Catch the correct</strong>
-          <span>Click cards where the translation is right. Let wrong ones fade away.</span>
-        </div>
-        <div className={`rule-card ${!catchCorrect ? 'on' : ''}`} onClick={() => setSettings({ mode: 'catch-wrong' })}>
-          <strong>Catch the wrong</strong>
-          <span>Reverse: click the mistakes, let the correct ones go. Keeps you from clicking on autopilot.</span>
-        </div>
-      </div>
+      <p className="how-to">
+        <strong>How to play:</strong> click every card where the translation is right. Let the wrong ones fade away.
+      </p>
 
       <div className="options">
         <label>Round</label>

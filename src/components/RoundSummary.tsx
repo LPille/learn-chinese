@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import type { Mode, Session, Word } from '../types';
+import type { Session, Word } from '../types';
 import { fmtMs, fmtPct } from '../lib/stats';
 import { Pinyin } from './Pinyin';
 import type { Outcome } from './Card';
@@ -19,9 +19,8 @@ function grade(acc: number): string {
   return 'D';
 }
 
-function explain(item: ReviewItem, mode: Mode): string {
-  if (item.outcome === 'mistake') return item.isCorrect ? 'You clicked a correct pair' : 'You clicked a wrong pair';
-  return mode === 'catch-correct' ? 'You let a correct pair go' : 'You let a wrong pair go';
+function explain(item: ReviewItem): string {
+  return item.outcome === 'mistake' ? 'You clicked a wrong pair' : 'You let a correct pair go';
 }
 
 interface Props {
@@ -75,7 +74,7 @@ export function RoundSummary({ session, review, wordById, onAgain, onSettings }:
                 <Pinyin text={w.pinyin} />
                 <span className={r.isCorrect ? '' : 'struck-static'}>{r.shown}</span>
                 <span className="red-ink">{r.isCorrect ? '✔ correct pair' : `→ ${w.meanings.join(', ')}`}</span>
-                <span className="muted small">{explain(r, session.mode)}</span>
+                <span className="muted small">{explain(r)}</span>
               </li>
             );
           })}

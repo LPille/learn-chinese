@@ -1,4 +1,3 @@
-export type Mode = 'catch-correct' | 'catch-wrong';
 export type Speed = 'relaxed' | 'normal' | 'fast';
 export type RoundLength = 60 | 90 | 0; // 0 = endless (3 lives)
 
@@ -35,7 +34,6 @@ export interface NewWord {
 }
 
 export interface Settings {
-  mode: Mode;
   showPinyin: boolean;
   roundLength: RoundLength;
   speed: Speed;
@@ -49,7 +47,6 @@ export interface Session {
   id: string;
   endedAt: number;
   durationMs: number;
-  mode: Mode;
   cards: number;
   correct: number;
   mistakes: number;
